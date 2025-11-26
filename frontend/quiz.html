@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doculabubu - memory quiz</title>
+    <link rel="icon" href="https://em-content.zobj.net/source/apple/419/teacup-without-handle_1f375.png" type="image/png" />
+    <link rel="shortcut icon" href="https://em-content.zobj.net/source/apple/419/teacup-without-handle_1f375.png">
+    <link rel="apple-touch-icon" href="https://em-content.zobj.net/source/apple/419/teacup-without-handle_1f375.png">
+    <link rel="mask-icon" href="https://em-content.zobj.net/source/apple/419/teacup-without-handle_1f375.png" color="#bbc7b1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quiz-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="drlabu.png" alt="DrLabu" class="logo-img">
+                <span>doculabubu</span>
+            </div>
+            <div class="nav-actions">
+                <button class="back-btn" id="moonToggle">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Main</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Modal for answer feedback -->
+    <div class="modal-overlay" id="answerModal">
+        <div class="modal">
+            <i class="modal-icon" id="modalIcon"></i>
+            <h3 id="modalTitle"></h3>
+            <p id="modalMessage"></p>
+            <button class="modal-btn" id="modalBtn">Continue</button>
+        </div>
+    </div>
+
+    <section class="quiz-header">
+        <div class="container">
+            <h1>Memory Assessment Quiz</h1>
+            <p>Test your recall safely - Learn from mistakes without real consequences</p>
+            <!-- Hearts System -->
+            <div class="hearts-container" id="heartsContainer">
+                <i class="fas fa-heart heart" id="heart1"></i>
+                <i class="fas fa-heart heart" id="heart2"></i>
+                <i class="fas fa-heart heart" id="heart3"></i>
+            </div>
+        </div>
+    </section>
+    <section class="quiz-section">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Ready to begin</span>
+                </div>
+                <div class="question-card" id="questionCard">
+                    <div class="question-header">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Medical Information Recall</span>
+                    </div>
+                    <div class="loading" id="loadingContent" style="display: block; padding-bottom:25px">
+                        <i class="fas fa-spinner" style="padding:5px"></i>
+                        <span>Loading quiz...</span>
+                    </div>
+                    <div class="question-content" id="questionContent" style="display: none;">
+                        <h3 id="questionText">Loading question...</h3>
+                        <div class="options" id="optionsContainer">
+                            <!-- Options will be dynamically generated -->
+                        </div>
+                    </div>
+                    <div class="question-actions">
+                        <button class="hint-btn" id="hintBtn" disabled>
+                            <i class="fas fa-lightbulb"></i>
+                            Get Hint
+                        </button>
+                        <button class="next-btn" id="nextBtn" disabled>
+                            Next Question
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hint Card -->
+                <div class="hint-card" id="hintCard" style="display: none;">
+                    <div class="response-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Found in your visit</span>
+                    </div>
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Video segment will play here</p>
+                    </div>
+                    <div class="response-text">
+                        <p>Based on your question, here's what your doctor said...</p>
+                    </div>
+                </div>
+
+                <!-- Results Card -->
+                <div class="results-card" id="resultsCard" style="display: none;">
+                    <div class="results-header">
+                        <i class="fas fa-trophy"></i>
+                        <span>Quiz Complete!</span>
+                    </div>
+                    <div class="results-content">
+                        <div class="final-score">
+                            <span class="score-number" id="finalScore">0</span>
+                            <span class="score-total">/ 5</span>
+                        </div>
+                        <div class="score-message" id="scoreMessage">Great job!</div>
+                        <div class="results-breakdown">
+                            <div class="breakdown-item">
+                                <i class="fas fa-check-circle correct"></i>
+                                <span>Correct Answers: <strong id="correctCount">0</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Hearts Remaining: <strong id="heartsRemaining">3</strong></span>
+                            </div>
+                            <div class="breakdown-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <span>Hints Used: <strong id="hintsUsed">0</strong></span>
+                            </div>
+                        </div>
+                        <div class="results-actions">
+                            <button class="retry-btn" onclick="restartQuiz()">
+                                <i class="fas fa-redo"></i>
+                                Try Again
+                            </button>
+                            <button class="home-btn" onclick="window.location.href='index.html'">
+                                <i class="fas fa-home"></i>
+                                Back to Home
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="features-dark">
+        <div class="container">
+            <h2>Why Memory Quizzes Help</h2>
+            <div class="features-grid">
+                <div class="feature-card-dark">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Safe Learning Space</h3>
+                    <p>Practice remembering medical information without real-world consequences. Make mistakes and learn freely.</p>
+                </div>
+                <div class="feature-card-dark">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Risk-Free Practice</h3>
+                    <p>The hearts system lets you take chances and test your memory in a gamified, low-stakes environment.</p>
+                </div>
+                <div class="feature-card-dark">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Track Progress</h3>
+                    <p>Monitor improvement over time and identify areas where you need additional review.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="quiz-script.js"></script>
+</body>
+</html>
